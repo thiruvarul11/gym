@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impact Fitness & Gym | Old Perungalathur, Chennai — Transform Your Body, Transform Your Life</title>
+<meta name="description" content="Impact Fitness & Gym in Old Perungalathur, Chennai — 24-hour premium fitness center. Certified trainers, imported equipment, personal training, weight loss & transformation programs.">
+<meta name="keywords" content="gym Old Perungalathur, gym Chennai, fitness center Chennai, personal trainer Chennai, Impact Fitness Gym, weight loss gym, 24 hour gym Chennai">
+<meta property="og:title" content="Impact Fitness & Gym | Old Perungalathur, Chennai">
+<meta property="og:description" content="Transform Your Body. Transform Your Life. Premium 24-hour fitness center in Old Perungalathur, Chennai.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://impactfitnessgym.in/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ExerciseGym",
+  "name": "Impact Fitness & Gym",
+  "image": "",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "No.12/69, Kamarajar High Road, Upstairs to Bank of India",
+    "addressLocality": "Old Perungalathur, Chennai",
+    "addressRegion": "Tamil Nadu",
+    "postalCode": "600063",
+    "addressCountry": "IN"
+  },
+  "openingHours": "Mo-Su 00:00-23:59",
+  "telephone": "+91-00000-00000"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700..800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+
+<style>
+  :root{
+    --void:#07070b;
+    --panel:#0e0e16;
+    --panel-2:#12121c;
+    --glass-border:rgba(255,255,255,0.08);
+    --cyan:#00e5ff;
+    --violet:#9d4eff;
+    --lime:#c6ff3a;
+    --ink:#f5f5f7;
+    --muted:#9a9aa8;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--void);
+    color:var(--ink);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    cursor:none;
+  }
+  h1,h2,h3,h4,.display{font-family:'Space Grotesk',sans-serif;}
+  ::selection{background:var(--cyan);color:#000;}
+
+  /* ===== scrollbar ===== */
+  ::-webkit-scrollbar{width:8px;}
+  ::-webkit-scrollbar-track{background:var(--void);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyan),var(--violet));border-radius:10px;}
+
+  /* ===== custom cursor ===== */
+  #cursor-dot, #cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+  #cursor-dot{width:6px;height:6px;background:var(--cyan);}
+  #cursor-ring{width:34px;height:34px;border:1px solid rgba(0,229,255,.6);transition:width .25s,height .25s,border-color .25s,background .25s;}
+  #cursor-ring.hover{width:60px;height:60px;background:rgba(157,78,255,.12);border-color:var(--violet);}
+  @media(max-width:900px){#cursor-dot,#cursor-ring{display:none;} body{cursor:auto;}}
+
+  /* ===== loader ===== */
+  #loader{position:fixed;inset:0;background:var(--void);z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;}
+  #loader .mark{font-family:'Space Grotesk';font-weight:700;font-size:2rem;letter-spacing:.08em;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  #loader .bar{width:220px;height:2px;background:rgba(255,255,255,.08);position:relative;overflow:hidden;border-radius:2px;}
+  #loader .bar span{position:absolute;inset:0;width:0%;background:linear-gradient(90deg,var(--cyan),var(--violet));}
+
+  /* ===== glass ===== */
+  .glass{
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    border:1px solid var(--glass-border);
+  }
+  .grad-border{position:relative;}
+  .grad-border::before{
+    content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;
+    background:linear-gradient(120deg,rgba(0,229,255,.7),rgba(157,78,255,.5),rgba(0,229,255,0));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    pointer-events:none;
+  }
+
+  /* ===== liquid buttons ===== */
+  .btn-liquid{
+    position:relative;overflow:hidden;isolation:isolate;
+    padding:.95rem 2.1rem;border-radius:999px;font-weight:600;font-family:'Space Grotesk';
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, color .35s;
+    display:inline-flex;align-items:center;gap:.5rem;
+  }
+  .btn-liquid::before{
+    content:'';position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(120deg,var(--cyan),var(--violet));
+    transform:translateX(-105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);
+    border-radius:999px;
+  }
+  .btn-liquid:hover::before{transform:translateX(0);}
+  .btn-liquid:hover{color:#04050a;border-color:transparent;}
+  .btn-liquid.primary{background:linear-gradient(120deg,var(--cyan),var(--violet));color:#04050a;border:none;}
+  .btn-liquid.primary::before{display:none;}
+  .btn-liquid.primary:hover{transform:translateY(-2px) scale(1.02);}
+
+  /* ===== magnetic wrapper handled by JS ===== */
+  .magnetic{will-change:transform;}
+
+  /* ===== nav ===== */
+  #navbar{transition:background .4s,padding .4s,border-color .4s;}
+
+  /* ===== gradient text ===== */
+  .grad-text{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
+
+  /* ===== hero canvas ===== */
+  #hero-canvas{position:absolute;inset:0;width:100%;height:100%;}
+
+  /* ===== floating particles small ===== */
+  .particle{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,.9),transparent 70%);pointer-events:none;filter:blur(1px);}
+
+  /* ===== card hover tilt ===== */
+  .tilt-card{transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s;}
+  .tilt-card:hover{box-shadow:0 25px 60px -20px rgba(0,229,255,.25);}
+
+  /* ===== scroll indicator ===== */
+  .mouse{width:26px;height:42px;border:2px solid rgba(255,255,255,.35);border-radius:16px;position:relative;}
+  .mouse .wheel{width:3px;height:8px;background:var(--cyan);border-radius:2px;position:absolute;top:6px;left:50%;transform:translateX(-50%);animation:wheel 1.6s infinite;}
+  @keyframes wheel{0%{opacity:1;top:6px;}70%{opacity:0;top:20px;}100%{opacity:0;top:6px;}}
+
+  /* ===== pill / eyebrow ===== */
+  .eyebrow{font-family:'Space Grotesk';letter-spacing:.25em;font-size:.7rem;text-transform:uppercase;color:var(--cyan);}
+
+  /* ===== marquee ===== */
+  .marquee-track{display:flex;gap:2.5rem;animation:marquee 28s linear infinite;width:max-content;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ===== pricing highlight ===== */
+  .plan-popular{transform:scale(1.04);}
+  @media(max-width:1024px){.plan-popular{transform:none;}}
+
+  /* ===== accordion ===== */
+  .faq-item[open] summary .chev{transform:rotate(45deg);}
+  summary::-webkit-details-marker{display:none;}
+  summary{cursor:pointer;list-style:none;}
+
+  /* ===== compare slider ===== */
+  .compare-wrap{position:relative;overflow:hidden;border-radius:1.25rem;}
+  .compare-after{position:absolute;inset:0;overflow:hidden;width:50%;}
+  .compare-handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:linear-gradient(var(--cyan),var(--violet));cursor:ew-resize;}
+  .compare-handle .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+
+  /* animated gradient bg blobs */
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;}
+
+  /* section divider glow */
+  .divider-glow{height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,.5),rgba(157,78,255,.5),transparent);}
+
+  .chip{border:1px solid rgba(255,255,255,.12);}
+
+  input,textarea,select{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:#fff;}
+  input::placeholder,textarea::placeholder{color:#6f6f7d;}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.12);}
+
+  .reveal{opacity:0;transform:translateY(40px);}
+
+  /* chat widget */
+  #chat-panel{transition:opacity .3s, transform .3s;}
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ============ LOADER ============ -->
+<div id="loader">
+  <div class="mark">IMPACT FITNESS</div>
+  <div class="bar"><span id="loader-bar"></span></div>
+  <div class="text-[11px] tracking-[0.3em] text-white/40">LOADING EXPERIENCE</div>
+</div>
+
+<!-- ============ CURSOR ============ -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- ============ NAVBAR ============ -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 px-6 md:px-10 py-5 border-b border-transparent">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="#home" class="font-[Space_Grotesk] font-bold text-lg tracking-wide flex items-center gap-2">
+      <span class="w-8 h-8 rounded-lg grad-border glass flex items-center justify-center"><i class="ri-flashlight-fill text-cyan-300"></i></span>
+      IMPACT <span class="grad-text">FITNESS</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-sm text-white/70">
+      <a href="#about" class="hover:text-white transition">About</a>
+      <a href="#services" class="hover:text-white transition">Services</a>
+      <a href="#membership" class="hover:text-white transition">Membership</a>
+      <a href="#gallery" class="hover:text-white transition">Equipment</a>
+      <a href="#trainers" class="hover:text-white transition">Trainers</a>
+      <a href="#tools" class="hover:text-white transition">Tools</a>
+      <a href="#contact" class="hover:text-white transition">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="tel:+910000000000" class="hidden sm:flex btn-liquid magnetic !py-2 !px-4 text-xs"><i class="ri-phone-fill"></i> Call Now</a>
+      <a href="#join" class="btn-liquid primary magnetic !py-2 !px-5 text-xs">Join Now</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+  <canvas id="hero-canvas" class="opacity-70"></canvas>
+  <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/60 to-[var(--void)]"></div>
+  <div class="blob w-[500px] h-[500px] bg-cyan-500 top-10 -left-40"></div>
+  <div class="blob w-[500px] h-[500px] bg-violet-600 bottom-0 -right-40"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-10 pt-32 pb-20 w-full">
+    <p class="eyebrow mb-5" data-aos="fade-up">OLD PERUNGALATHUR · CHENNAI · OPEN 24 HOURS</p>
+    <h1 class="font-[Space_Grotesk] font-bold leading-[0.95] text-[13vw] md:text-[6.2vw] tracking-tight" data-aos="fade-up" data-aos-delay="80">
+      TRANSFORM <span class="grad-text">YOUR BODY.</span><br>
+      BUILD YOUR <span class="grad-text">STRENGTH.</span><br>
+      BECOME YOUR <span class="grad-text">BEST VERSION.</span>
+    </h1>
+    <p class="mt-6 max-w-xl text-white/60 text-base md:text-lg" data-aos="fade-up" data-aos-delay="160">
+      Impact Fitness & Gym — a premium, 24-hour training ground in Old Perungalathur built for real transformation: certified coaching, imported equipment, and a community that shows up.
+    </p>
+
+    <div class="mt-9 flex flex-wrap gap-4" data-aos="fade-up" data-aos-delay="240">
+      <a href="#join" class="btn-liquid primary magnetic">Join Now <i class="ri-arrow-right-up-line"></i></a>
+      <a href="#trial" class="btn-liquid magnetic">Book Free Trial</a>
+      <a href="tel:+910000000000" class="btn-liquid magnetic"><i class="ri-phone-fill"></i> Call Now</a>
+      <a href="#membership" class="btn-liquid magnetic">View Membership</a>
+    </div>
+
+    <!-- counters -->
+    <div class="mt-16 grid grid-cols-2 md:grid-cols-5 gap-6 max-w-4xl" data-aos="fade-up" data-aos-delay="300">
+      <div><div class="counter font-[Space_Grotesk] text-3xl md:text-4xl font-bold grad-text" data-target="1200">0</div><div class="text-[11px] tracking-widest text-white/45 mt-1 uppercase">Members</div></div>
+      <div><div class="counter font-[Space_Grotesk] text-3xl md:text-4xl font-bold grad-text" data-target="450">0</div><div class="text-[11px] tracking-widest text-white/45 mt-1 uppercase">Transformations</div></div>
+      <div><div class="counter font-[Space_Grotesk] text-3xl md:text-4xl font-bold grad-text" data-target="80">0</div><div class="text-[11px] tracking-widest text-white/45 mt-1 uppercase">Machines</div></div>
+      <div><div class="counter font-[Space_Grotesk] text-3xl md:text-4xl font-bold grad-text" data-target="12">0</div><div class="text-[11px] tracking-widest text-white/45 mt-1 uppercase">Trainers</div></div>
+      <div><div class="counter font-[Space_Grotesk] text-3xl md:text-4xl font-bold grad-text" data-target="7">0</div><div class="text-[11px] tracking-widest text-white/45 mt-1 uppercase">Years Exp.</div></div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10">
+    <div class="mouse"><div class="wheel"></div></div>
+    <span class="text-[10px] tracking-widest text-white/40">SCROLL</span>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="border-y border-white/10 py-4 overflow-hidden bg-white/[.02]">
+  <div class="marquee-track font-[Space_Grotesk] text-sm text-white/40 uppercase tracking-widest">
+    <span>24 Hour Access</span><span>•</span><span>Certified Trainers</span><span>•</span><span>Imported Equipment</span><span>•</span><span>Personal Training</span><span>•</span><span>Nutrition Guidance</span><span>•</span><span>Body Transformation</span><span>•</span>
+    <span>24 Hour Access</span><span>•</span><span>Certified Trainers</span><span>•</span><span>Imported Equipment</span><span>•</span><span>Personal Training</span><span>•</span><span>Nutrition Guidance</span><span>•</span><span>Body Transformation</span><span>•</span>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="relative py-28 px-6 md:px-10 max-w-7xl mx-auto">
+  <div class="grid lg:grid-cols-2 gap-14 items-center">
+    <div data-aos="fade-right">
+      <p class="eyebrow mb-4">ABOUT THE GYM</p>
+      <h2 class="text-4xl md:text-5xl font-bold leading-tight mb-6">One of Old Perungalathur's most trusted <span class="grad-text">fitness centers.</span></h2>
+      <p class="text-white/60 leading-relaxed mb-4">Impact Fitness & Gym stands among the best fitness centers in Old Perungalathur, Chennai — built for people who are serious about change and want a space that matches that intent. From our address on Kamarajar High Road, above Bank of India, we've created a training environment that blends professional coaching, modern equipment, and a genuinely welcoming community, open to you 24 hours a day, every day of the week.</p>
+      <p class="text-white/60 leading-relaxed mb-4">Our floor is organized around two disciplines that work together: a fully equipped cardio section for endurance, fat loss, and heart health, and a strength section built around imported machines, free weights, and functional rigs for muscle building and powerlifting. Whether your goal is weight loss, weight gain, muscle building, or complete body transformation, our certified trainers design a program around you — not the other way around.</p>
+      <p class="text-white/60 leading-relaxed mb-4">Beyond the equipment, what sets us apart is the guidance. Every member has access to personal training, nutrition guidance, and a proper fitness assessment before they start, so effort in the gym is matched by the right plan outside it. We run group workouts and functional training sessions for people who train better with others, and dedicated women-friendly batches and timings for members who want that comfort and privacy.</p>
+      <p class="text-white/60 leading-relaxed mb-6">Cleanliness and safety aren't an afterthought here — the gym is air-conditioned, monitored by CCTV, and maintained to a standard that makes it a space you actually want to spend time in. Add in ample parking, hygienic locker and changing facilities, and a genuinely positive community of members cheering each other on, and you get a gym built to keep you coming back — because in Old Perungalathur, Impact Fitness & Gym isn't just a place to work out, it's where transformations happen, one rep at a time.</p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <span class="chip glass px-4 py-2 rounded-full text-xs text-white/70">Professional Training</span>
+        <span class="chip glass px-4 py-2 rounded-full text-xs text-white/70">Modern Equipment</span>
+        <span class="chip glass px-4 py-2 rounded-full text-xs text-white/70">Affordable Memberships</span>
+        <span class="chip glass px-4 py-2 rounded-full text-xs text-white/70">24-Hour Access</span>
+      </div>
+    </div>
+    <div class="relative" data-aos="fade-left">
+      <div class="grad-border rounded-3xl overflow-hidden glass p-3">
+        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1200&auto=format&fit=crop" class="rounded-2xl w-full h-[560px] object-cover" alt="Impact Fitness Gym interior, Old Perungalathur Chennai">
+      </div>
+      <div class="absolute -bottom-8 -left-8 glass grad-border rounded-2xl p-5 w-52 hidden md:block">
+        <div class="text-3xl font-bold grad-text font-[Space_Grotesk]">24/7</div>
+        <div class="text-xs text-white/50 mt-1">Open every single day, all day and night</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="py-28 px-6 md:px-10 bg-white/[.015] border-y border-white/5">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+      <p class="eyebrow mb-4">WHY CHOOSE US</p>
+      <h2 class="text-4xl md:text-5xl font-bold">Everything a serious lifter or beginner needs.</h2>
+    </div>
+    <div id="why-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="py-28 px-6 md:px-10 max-w-7xl mx-auto">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16" data-aos="fade-up">
+    <div>
+      <p class="eyebrow mb-4">PROGRAMS & SERVICES</p>
+      <h2 class="text-4xl md:text-5xl font-bold max-w-xl">Training programs for every goal, every body.</h2>
+    </div>
+    <p class="text-white/50 max-w-sm">From your very first workout to competition prep — pick a track, and our coaches build the rest around it.</p>
+  </div>
+  <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+</section>
+
+<!-- ============ MEMBERSHIP ============ -->
+<section id="membership" class="py-28 px-6 md:px-10 bg-white/[.015] border-y border-white/5">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-10" data-aos="fade-up">
+      <p class="eyebrow mb-4">MEMBERSHIP PLANS</p>
+      <h2 class="text-4xl md:text-5xl font-bold mb-5">Simple pricing. Serious results.</h2>
+      <p class="text-white/50">All prices are editable by the gym admin — shown here as a starting template.</p>
+    </div>
+
+    <div class="flex justify-center mb-14" data-aos="fade-up">
+      <div class="glass rounded-full p-1 flex gap-1 text-sm">
+        <button class="billing-btn active px-5 py-2 rounded-full" data-cycle="monthly">Monthly</button>
+        <button class="billing-btn px-5 py-2 rounded-full" data-cycle="quarterly">Quarterly</button>
+        <button class="billing-btn px-5 py-2 rounded-full" data-cycle="half">Half Yearly</button>
+        <button class="billing-btn px-5 py-2 rounded-full" data-cycle="annual">Annual</button>
+      </div>
+    </div>
+
+    <div id="pricing-grid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"></div>
+  </div>
+</section>
+
+<!-- ============ OFFERS ============ -->
+<section class="py-28 px-6 md:px-10 max-w-7xl mx-auto">
+  <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+    <p class="eyebrow mb-4">OFFERS</p>
+    <h2 class="text-4xl md:text-5xl font-bold">Deals worth joining for.</h2>
+  </div>
+  <div id="offers-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+</section>
+
+<!-- ============ FACILITIES ============ -->
+<section class="py-28 px-6 md:px-10 bg-white/[.015] border-y border-white/5">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+      <p class="eyebrow mb-4">FACILITIES</p>
+      <h2 class="text-4xl md:text-5xl font-bold">Built for comfort, designed for training.</h2>
+    </div>
+    <div id="facilities-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-5 text-center"></div>
+  </div>
+</section>
+
+<!-- ============ EQUIPMENT GALLERY ============ -->
+<section id="gallery" class="py-28 px-6 md:px-10 max-w-7xl mx-auto">
+  <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+    <p class="eyebrow mb-4">THE FLOOR</p>
+    <h2 class="text-4xl md:text-5xl font-bold">Imported equipment. Zero compromises.</h2>
+  </div>
+
+  <h3 class="font-[Space_Grotesk] text-xl mb-6 text-white/80" data-aos="fade-up">Cardio Equipment</h3>
+  <div id="cardio-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16"></div>
+
+  <h3 class="font-[Space_Grotesk] text-xl mb-6 text-white/80" data-aos="fade-up">Strength Equipment</h3>
+  <div id="strength-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+</section>
+
+<!-- ============ TRAINERS ============ -->
+<section id="trainers" class="py-28 px-6 md:px-10 bg-white/[.015] border-y border-white/5">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+      <p class="eyebrow mb-4">OUR COACHES</p>
+      <h2 class="text-4xl md:text-5xl font-bold">Certified trainers who care about your form.</h2>
+    </div>
+    <div id="trainers-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </div>
+</section>
+
+<!-- ============ TRANSFORMATION SLIDER ============ -->
+<section class="py-28 px-6 md:px-10 max-w-5xl mx-auto">
+  <div class="text-center max-w-2xl mx-auto mb-14" data-aos="fade-up">
+    <p class="eyebrow mb-4">REAL RESULTS</p>
+    <h2 class="text-4xl md:text-5xl font-bold">Drag to see the transformation.</h2>
+  </div>
+  <div class="compare-wrap grad-border" data-aos="zoom-in">
+    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=1200&auto=format&fit=crop" class="w-full h-[420px] md:h-[520px] object-cover" alt="Before transformation">
+    <div class="compare-after" id="compare-after">
+      <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop" class="w-[200vw] max-w-none h-[420px] md:h-[520px] object-cover" style="width:1200px" alt="After transformation">
+    </div>
+    <div class="compare-handle" id="compare-handle"><div class="knob glass"><i class="ri-drag-move-2-line text-sm"></i></div></div>
+    <span class="absolute top-4 left-4 text-xs glass px-3 py-1 rounded-full">BEFORE</span>
+    <span class="absolute top-4 right-4 text-xs glass px-3 py-1 rounded-full">AFTER</span>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="py-28 px-6 md:px-10 bg-white/[.015] border-y border-white/5 overflow-hidden">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-14" data-aos="fade-up">
+      <p class="eyebrow mb-4">TESTIMONIALS</p>
+      <h2 class="text-4xl md:text-5xl font-bold">Members love the results. And the community.</h2>
+    </div>
+  </div>
+  <div class="relative max-w-full">
+    <div id="testi-track" class="marquee-track" style="animation-duration:38s;"></div>
+  </div>
+</section>
+
+<!-- ============ TOOLS: BMI / CALORIE ============ -->
+<section id="tools" class="py-28 px-6 md:px-10 max-w-7xl mx-auto">
+  <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+    <p class="eyebrow mb-4">FREE TOOLS</p>
+    <h2 class="text-4xl md:text-5xl font-bold">Know your numbers before you train.</h2>
+  </div>
+  <div class="grid lg:grid-cols-2 gap-8">
+    <!-- BMI -->
+    <div class="glass grad-border rounded-3xl p-8" data-aos="fade-up">
+      <h3 class="font-[Space_Grotesk] text-2xl mb-1">BMI Calculator</h3>
+      <p class="text-white/50 text-sm mb-6">Enter your height and weight to get your Body Mass Index.</p>
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div><label class="text-xs text-white/50">Height (cm)</label><input id="bmi-height" type="number" placeholder="170" class="w-full mt-1 rounded-lg px-4 py-3"></div>
+        <div><label class="text-xs text-white/50">Weight (kg)</label><input id="bmi-weight" type="number" placeholder="70" class="w-full mt-1 rounded-lg px-4 py-3"></div>
+      </div>
+      <button onclick="calcBMI()" class="btn-liquid primary magnetic w-full justify-center">Calculate BMI</button>
+      <div id="bmi-result" class="mt-6 hidden">
+        <div class="text-4xl font-bold grad-text font-[Space_Grotesk]" id="bmi-value">--</div>
+        <div class="text-sm text-white/60 mt-1" id="bmi-cat">--</div>
+      </div>
+    </div>
+    <!-- Calorie -->
+    <div class="glass grad-border rounded-3xl p-8" data-aos="fade-up" data-aos-delay="100">
+      <h3 class="font-[Space_Grotesk] text-2xl mb-1">Calorie Calculator</h3>
+      <p class="text-white/50 text-sm mb-6">Estimate your daily calorie needs (Mifflin-St Jeor formula).</p>
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div><label class="text-xs text-white/50">Age</label><input id="cal-age" type="number" placeholder="25" class="w-full mt-1 rounded-lg px-4 py-3"></div>
+        <div><label class="text-xs text-white/50">Gender</label>
+          <select id="cal-gender" class="w-full mt-1 rounded-lg px-4 py-3">
+            <option value="male">Male</option><option value="female">Female</option>
+          </select>
+        </div>
+        <div><label class="text-xs text-white/50">Height (cm)</label><input id="cal-height" type="number" placeholder="170" class="w-full mt-1 rounded-lg px-4 py-3"></div>
+        <div><label class="text-xs text-white/50">Weight (kg)</label><input id="cal-weight" type="number" placeholder="70" class="w-full mt-1 rounded-lg px-4 py-3"></div>
+      </div>
+      <label class="text-xs text-white/50">Activity Level</label>
+      <select id="cal-activity" class="w-full mt-1 rounded-lg px-4 py-3 mb-4">
+        <option value="1.2">Sedentary</option><option value="1.375">Light Activity</option>
+        <option value="1.55">Moderate Activity</option><option value="1.725">Very Active</option>
+      </select>
+      <button onclick="calcCalories()" class="btn-liquid primary magnetic w-full justify-center">Calculate Calories</button>
+      <div id="cal-result" class="mt-6 hidden">
+        <div class="text-4xl font-bold grad-text font-[Space_Grotesk]" id="cal-value">--</div>
+        <div class="text-sm text-white/60 mt-1">Estimated calories/day to maintain your weight</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="py-28 px-6 md:px-10 bg-white/[.015] border-y border-white/5">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-14" data-aos="fade-up">
+      <p class="eyebrow mb-4">FAQ</p>
+      <h2 class="text-4xl md:text-5xl font-bold">Questions, answered.</h2>
+    </div>
+    <div id="faq-list" class="space-y-3"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="py-28 px-6 md:px-10 max-w-7xl mx-auto">
+  <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+    <p class="eyebrow mb-4">GET IN TOUCH</p>
+    <h2 class="text-4xl md:text-5xl font-bold">Come see the gym for yourself.</h2>
+  </div>
+  <div class="grid lg:grid-cols-2 gap-8">
+    <div class="glass grad-border rounded-3xl overflow-hidden" data-aos="fade-right">
+      <iframe title="Impact Fitness & Gym Location Map" class="w-full h-72 grayscale invert-[.92] contrast-125" loading="lazy"
+        src="https://www.google.com/maps?q=Old+Perungalathur,+Chennai,+Tamil+Nadu+600063&output=embed"></iframe>
+      <div class="p-8 space-y-5 text-sm">
+        <div class="flex gap-4"><i class="ri-map-pin-2-fill text-cyan-300 text-lg"></i><span class="text-white/70">No.12/69, Kamarajar High Road, Upstairs to Bank of India, Old Perungalathur, Chennai – 600063, Tamil Nadu, India</span></div>
+        <div class="flex gap-4"><i class="ri-time-fill text-cyan-300 text-lg"></i><span class="text-white/70">Open 24 Hours · Monday – Sunday</span></div>
+        <div class="flex gap-4"><i class="ri-phone-fill text-cyan-300 text-lg"></i><a href="tel:+910000000000" class="text-white/70 hover:text-white">+91 00000 00000 (editable)</a></div>
+        <div class="flex gap-4"><i class="ri-mail-fill text-cyan-300 text-lg"></i><a href="mailto:info@impactfitnessgym.in" class="text-white/70 hover:text-white">info@impactfitnessgym.in</a></div>
+        <div class="flex gap-3 pt-2">
+          <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center magnetic"><i class="ri-whatsapp-fill"></i></a>
+          <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center magnetic"><i class="ri-instagram-fill"></i></a>
+          <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center magnetic"><i class="ri-facebook-fill"></i></a>
+          <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center magnetic"><i class="ri-youtube-fill"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <form id="contact-form" class="glass grad-border rounded-3xl p-8 space-y-4" data-aos="fade-left" onsubmit="return handleContact(event)">
+      <div><label class="text-xs text-white/50">Name</label><input required type="text" class="w-full mt-1 rounded-lg px-4 py-3" placeholder="Your name"></div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label class="text-xs text-white/50">Phone</label><input required type="tel" class="w-full mt-1 rounded-lg px-4 py-3" placeholder="+91"></div>
+        <div><label class="text-xs text-white/50">Email</label><input type="email" class="w-full mt-1 rounded-lg px-4 py-3" placeholder="you@email.com"></div>
+      </div>
+      <div><label class="text-xs text-white/50">Message</label><textarea rows="4" class="w-full mt-1 rounded-lg px-4 py-3" placeholder="Tell us your fitness goal..."></textarea></div>
+      <button class="btn-liquid primary magnetic w-full justify-center">Send Message</button>
+      <p id="contact-note" class="text-xs text-white/40 text-center hidden">Message captured — connect a backend/CRM to deliver this for real.</p>
+    </form>
+  </div>
+
+  <div id="join" class="mt-8 glass grad-border rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between gap-6" data-aos="fade-up">
+    <div>
+      <h3 class="font-[Space_Grotesk] text-2xl mb-1">Ready to start? Fill the membership application.</h3>
+      <p class="text-white/50 text-sm">Full intake form — health info, goals, preferred plan and timing.</p>
+    </div>
+    <a href="#tools" class="btn-liquid primary magnetic whitespace-nowrap">Book Free Trial <i class="ri-arrow-right-line"></i></a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t border-white/10 pt-20 pb-8 px-6 md:px-10">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-10 mb-14">
+    <div>
+      <div class="font-[Space_Grotesk] font-bold text-xl mb-4">IMPACT <span class="grad-text">FITNESS</span></div>
+      <p class="text-white/50 text-sm leading-relaxed mb-5">Old Perungalathur's premium 24-hour gym. Transform your body. Transform your life.</p>
+      <div class="flex gap-3">
+        <a href="#" class="w-9 h-9 glass rounded-full flex items-center justify-center magnetic"><i class="ri-instagram-fill text-sm"></i></a>
+        <a href="#" class="w-9 h-9 glass rounded-full flex items-center justify-center magnetic"><i class="ri-facebook-fill text-sm"></i></a>
+        <a href="#" class="w-9 h-9 glass rounded-full flex items-center justify-center magnetic"><i class="ri-youtube-fill text-sm"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4 class="font-[Space_Grotesk] mb-4 text-white/80">Quick Links</h4>
+      <ul class="space-y-2 text-sm text-white/50">
+        <li><a href="#about" class="hover:text-white">About</a></li>
+        <li><a href="#membership" class="hover:text-white">Membership</a></li>
+        <li><a href="#services" class="hover:text-white">Services</a></li>
+        <li><a href="#gallery" class="hover:text-white">Equipment Gallery</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-[Space_Grotesk] mb-4 text-white/80">Contact</h4>
+      <ul class="space-y-2 text-sm text-white/50">
+        <li>No.12/69, Kamarajar High Road, Old Perungalathur, Chennai – 600063</li>
+        <li>+91 00000 00000</li>
+        <li>info@impactfitnessgym.in</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-[Space_Grotesk] mb-4 text-white/80">Newsletter</h4>
+      <p class="text-white/50 text-sm mb-3">Fitness tips & offers, monthly.</p>
+      <div class="flex gap-2">
+        <input type="email" placeholder="Email address" class="flex-1 rounded-lg px-3 py-2 text-sm">
+        <button class="btn-liquid primary !px-4 !py-2 text-xs magnetic">Join</button>
+      </div>
+    </div>
+  </div>
+  <div class="divider-glow mb-6"></div>
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-white/35">
+    <span>© 2026 Impact Fitness & Gym. All rights reserved.</span>
+    <div class="flex gap-5"><a href="#" class="hover:text-white/70">Privacy Policy</a><a href="#" class="hover:text-white/70">Terms of Service</a></div>
+  </div>
+</footer>
+
+<!-- ============ AI CHAT WIDGET ============ -->
+<button id="chat-toggle" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full btn-liquid primary flex items-center justify-center magnetic !p-0"><i class="ri-robot-2-fill text-xl"></i></button>
+<div id="chat-panel" class="fixed bottom-24 right-6 z-40 w-[90vw] max-w-sm glass grad-border rounded-2xl overflow-hidden opacity-0 pointer-events-none translate-y-4">
+  <div class="p-4 border-b border-white/10 flex items-center gap-2">
+    <i class="ri-robot-2-fill text-cyan-300"></i>
+    <div>
+      <div class="font-[Space_Grotesk] text-sm">Impact Assistant</div>
+      <div class="text-[10px] text-white/40">Ask about fees, timing, plans</div>
+    </div>
+  </div>
+  <div id="chat-body" class="h-72 overflow-y-auto p-4 space-y-3 text-sm"></div>
+  <div class="p-3 border-t border-white/10 flex gap-2">
+    <input id="chat-input" type="text" placeholder="Ask about membership, timing..." class="flex-1 rounded-lg px-3 py-2 text-xs">
+    <button onclick="sendChat()" class="btn-liquid primary !px-3 !py-2 text-xs"><i class="ri-send-plane-fill"></i></button>
+  </div>
+</div>
+
+<script>
+/* ======================================================
+   DATA
+====================================================== */
+const whyChoose = [
+  ["ri-medal-line","Certified Trainers"],["ri-plane-line","Imported Equipment"],
+  ["ri-ruler-2-line","Spacious Workout Area"],["ri-cpu-line","Modern Machines"],
+  ["ri-heart-pulse-line","Cardio Zone"],["ri-boxing-line","Weight Training"],
+  ["ri-run-line","Functional Training"],["ri-user-star-line","Personal Trainer"],
+  ["ri-restaurant-line","Nutrition Guidance"],["ri-line-chart-line","Transformation Plans"],
+  ["ri-price-tag-3-line","Affordable Fees"],["ri-customer-service-2-line","24/7 Support"],
+  ["ri-sparkling-2-line","Hygienic Environment"],["ri-snowy-line","Air Conditioned"],
+  ["ri-parking-box-line","Parking"],["ri-cctv-line","CCTV Security"]
+];
+
+const services = [
+  "Weight Loss","Weight Gain","Muscle Building","Strength Training","Fat Loss","Body Transformation",
+  "Personal Training","Cardio Training","CrossFit","Functional Fitness","HIIT","Zumba","Yoga",
+  "Powerlifting","Nutrition Consultation","Competition Preparation","Women Fitness",
+  "Senior Citizen Fitness","Beginner Programs","Student Fitness Plans"
+];
+const serviceIcons = ["ri-scales-3-line","ri-add-circle-line","ri-boxing-line","ri-barbell-line","ri-fire-line","ri-repeat-2-line",
+  "ri-user-star-line","ri-heart-pulse-line","ri-flashlight-line","ri-run-line","ri-timer-flash-line","ri-music-2-line","ri-leaf-line",
+  "ri-hand-heart-line","ri-restaurant-2-line","ri-trophy-line","ri-women-line","ri-parent-line","ri-seedling-line","ri-graduation-cap-line"];
+
+const offers = [
+  ["🎓","Student Discount","Valid student ID gets you a special training rate."],
+  ["💑","Couple Membership","Join with your partner and save on both plans."],
+  ["🎁","Refer & Earn","Refer a friend, earn free training days."],
+  ["🎊","Festival Offer","Seasonal discounts during major festivals."],
+  ["🎆","New Year Offer","Start the year strong with limited-time pricing."],
+  ["📋","Free Fitness Assessment","Complimentary body analysis for new members."],
+  ["🏋️","Personal Trainer Discount","Bundle PT sessions with your membership."],
+  ["🏢","Corporate Membership","Special rates for company teams."],
+  ["🗓️","Free Trial Week","Try the gym free before you commit."]
+];
+
+const facilities = [
+  ["ri-lock-2-line","Locker"],["ri-shirt-line","Changing Room"],["ri-drop-line","RO Water"],
+  ["ri-water-flash-line","Washroom"],["ri-snowy-line","AC"],["ri-music-2-line","Music"],
+  ["ri-parking-box-line","Parking"],["ri-goblet-line","Protein Supplements"],["ri-heart-pulse-line","Cardio Zone"],
+  ["ri-boxing-line","Weight Zone"],["ri-body-scan-line","Stretching Area"],["ri-mirror-line","Mirror Wall"]
+];
+
+const cardioEquip = [
+  ["Treadmill","https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?q=80&w=600&auto=format&fit=crop"],
+  ["Cross Trainer","https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=600&auto=format&fit=crop"],
+  ["Exercise Bike","https://images.unsplash.com/photo-1591741535018-d042766c62eb?q=80&w=600&auto=format&fit=crop"],
+  ["Rowing Machine","https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=600&auto=format&fit=crop"]
+];
+const strengthEquip = [
+  ["Dumbbells","https://images.unsplash.com/photo-1584735175315-9d5df23860e6?q=80&w=600&auto=format&fit=crop"],
+  ["Squat Rack","https://images.unsplash.com/photo-1585732145981-1a19bbd8e6f6?q=80&w=600&auto=format&fit=crop"],
+  ["Bench Press","https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=600&auto=format&fit=crop"],
+  ["Kettlebells","https://images.unsplash.com/photo-1517344368193-41552b6ad3f5?q=80&w=600&auto=format&fit=crop"]
+];
+
+const trainers = [
+  ["Arun Kumar","7 yrs · Strength & Powerlifting","https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=500&auto=format&fit=crop"],
+  ["Divya S","5 yrs · Women's Fitness & Yoga","https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=500&auto=format&fit=crop"],
+  ["Karthik R","6 yrs · Weight Loss & HIIT","https://images.unsplash.com/photo-1548690312-e3b507d8c110?q=80&w=500&auto=format&fit=crop"],
+  ["Priya M","4 yrs · Nutrition & Body Transformation","https://images.unsplash.com/photo-1607962837359-5e7e89f86776?q=80&w=500&auto=format&fit=crop"]
+];
+
+const testimonials = [
+  ["Sanjay V","★★★★★","Lost 12kg in 5 months. Trainers actually track your progress here."],
+  ["Meena R","★★★★★","Best women-friendly gym in Old Perungalathur, clean and safe."],
+  ["Ravi B","★★★★★","24 hour access is a game changer for my night shift schedule."],
+  ["Kavya P","★★★★★","Personal training + diet chart got me stage-ready in 4 months."],
+  ["Naveen T","★★★★★","Equipment is genuinely imported quality, no long waits ever."]
+];
+
+const faqs = [
+  ["What are the membership fees?","Fees vary by plan (Starter, Premium, Elite, VIP) and billing cycle. See the Membership section above — admin can update pricing anytime from the dashboard."],
+  ["What are your timings?","We're open 24 hours, all 7 days of the week — train whenever suits your schedule."],
+  ["Do you provide personal trainers?","Yes, personal training is available as an add-on or bundled into Premium, Elite, and VIP plans."],
+  ["Is parking available?","Yes, ample parking is available on-site."],
+  ["Do you provide a diet plan?","Yes, nutrition guidance and a personalised diet chart are included with Premium plans and above."],
+  ["Do you have women-only batches?","Yes, we run dedicated women-friendly timings and a private, comfortable training atmosphere."],
+  ["Can I take a free trial?","Yes — book a free trial session using the button in the hero section or contact form."]
+];
+
+/* ======================================================
+   RENDER GRIDS
+====================================================== */
+const cardTpl = (icon,title,sub) => `
+  <div class="tilt-card glass grad-border rounded-2xl p-6" data-aos="fade-up">
+    <div class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center mb-4 text-cyan-300 text-xl"><i class="${icon}"></i></div>
+    <h4 class="font-[Space_Grotesk] font-medium mb-1">${title}</h4>
+    ${sub ? `<p class="text-xs text-white/45">${sub}</p>` : ""}
+  </div>`;
+
+document.getElementById('why-grid').innerHTML = whyChoose.map(([i,t])=>cardTpl(i,t)).join('');
+document.getElementById('services-grid').innerHTML = services.map((s,idx)=>cardTpl(serviceIcons[idx],s,"Guided program & tracking")).join('');
+document.getElementById('offers-grid').innerHTML = offers.map(([e,t,d])=>`
+  <div class="tilt-card glass grad-border rounded-2xl p-6 flex gap-4" data-aos="fade-up">
+    <div class="text-3xl">${e}</div>
+    <div><h4 class="font-[Space_Grotesk] font-medium mb-1">${t}</h4><p class="text-xs text-white/45">${d}</p></div>
+  </div>`).join('');
+document.getElementById('facilities-grid').innerHTML = facilities.map(([i,t])=>`
+  <div class="glass grad-border rounded-2xl p-5" data-aos="zoom-in">
+    <div class="text-2xl text-cyan-300 mb-2"><i class="${i}"></i></div>
+    <div class="text-xs text-white/60">${t}</div>
+  </div>`).join('');
+document.getElementById('cardio-grid').innerHTML = cardioEquip.map(([t,img])=>`
+  <div class="rounded-2xl overflow-hidden relative group" data-aos="fade-up">
+    <img src="${img}" class="w-full h-44 object-cover group-hover:scale-110 transition duration-500" alt="${t}">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-3"><span class="text-xs font-medium">${t}</span></div>
+  </div>`).join('');
+document.getElementById('strength-grid').innerHTML = strengthEquip.map(([t,img])=>`
+  <div class="rounded-2xl overflow-hidden relative group" data-aos="fade-up">
+    <img src="${img}" class="w-full h-44 object-cover group-hover:scale-110 transition duration-500" alt="${t}">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-3"><span class="text-xs font-medium">${t}</span></div>
+  </div>`).join('');
+document.getElementById('trainers-grid').innerHTML = trainers.map(([name,role,img])=>`
+  <div class="tilt-card glass grad-border rounded-2xl overflow-hidden" data-aos="fade-up">
+    <img src="${img}" class="w-full h-64 object-cover" alt="${name}, trainer at Impact Fitness Gym">
+    <div class="p-5">
+      <h4 class="font-[Space_Grotesk]">${name}</h4>
+      <p class="text-xs text-white/45 mt-1">${role}</p>
+      <div class="flex gap-2 mt-3 text-white/40">
+        <i class="ri-instagram-fill text-sm"></i><i class="ri-facebook-fill text-sm"></i>
+      </div>
+    </div>
+  </div>`).join('');
+document.getElementById('testi-track').innerHTML = [...testimonials, ...testimonials].map(([n,r,q])=>`
+  <div class="glass grad-border rounded-2xl p-6 w-80 shrink-0">
+    <div class="text-amber-400 text-sm mb-3 tracking-widest">${r}</div>
+    <p class="text-sm text-white/70 mb-4">"${q}"</p>
+    <div class="text-xs font-[Space_Grotesk] text-white/50">${n}</div>
+  </div>`).join('');
+document.getElementById('faq-list').innerHTML = faqs.map(([q,a])=>`
+  <details class="faq-item glass grad-border rounded-2xl px-6 py-5">
+    <summary class="flex items-center justify-between font-[Space_Grotesk] text-sm md:text-base">
+      ${q} <span class="chev text-cyan-300 transition-transform"><i class="ri-add-line"></i></span>
+    </summary>
+    <p class="text-white/50 text-sm mt-3">${a}</p>
+  </details>`).join('');
+
+/* ======================================================
+   PRICING
+====================================================== */
+const plans = [
+  {name:"Starter", tag:"Get moving", monthly:999, quarterly:2699, half:4999, annual:8999, features:["Gym floor access","Locker access","Fitness assessment"]},
+  {name:"Premium", tag:"Most popular", monthly:1799, quarterly:4799, half:8499, annual:15999, features:["Unlimited access","Trainer support","Locker","Diet chart"], popular:true},
+  {name:"Elite", tag:"Serious training", monthly:2499, quarterly:6699, half:11999, annual:21999, features:["Everything in Premium","Personal training (8 sessions)","Body analysis"]},
+  {name:"VIP", tag:"All access", monthly:3499, quarterly:9299, half:16999, annual:29999, features:["Everything in Elite","Unlimited personal training","Priority booking","Free trial for a friend"]},
+];
+function renderPricing(cycle){
+  const label = {monthly:"/mo",quarterly:"/qtr",half:"/6mo",annual:"/yr"}[cycle];
+  document.getElementById('pricing-grid').innerHTML = plans.map(p=>`
+    <div class="tilt-card glass ${p.popular?'grad-border plan-popular':''} rounded-3xl p-7 flex flex-col ${p.popular?'ring-1 ring-cyan-400/40':''}" data-aos="fade-up">
+      ${p.popular?'<span class="text-[10px] tracking-widest text-cyan-300 mb-3 uppercase">★ Most Popular</span>':`<span class="text-[10px] tracking-widest text-white/40 mb-3 uppercase">${p.tag}</span>`}
+      <h4 class="font-[Space_Grotesk] text-xl mb-1">${p.name}</h4>
+      <div class="text-3xl font-bold font-[Space_Grotesk] mb-5">₹${p[cycle].toLocaleString('en-IN')}<span class="text-sm text-white/40">${label}</span></div>
+      <ul class="space-y-2 text-sm text-white/60 mb-8 flex-1">
+        ${p.features.map(f=>`<li class="flex gap-2"><i class="ri-check-line text-cyan-300"></i>${f}</li>`).join('')}
+      </ul>
+      <a href="#join" class="btn-liquid ${p.popular?'primary':''} magnetic w-full justify-center text-sm">Choose ${p.name}</a>
+    </div>`).join('');
+  attachMagnetic();
+}
+renderPricing('monthly');
+document.querySelectorAll('.billing-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.billing-btn').forEach(b=>b.classList.remove('active','bg-white/10'));
+    btn.classList.add('active','bg-white/10');
+    renderPricing(btn.dataset.cycle);
+  });
+});
+document.querySelector('.billing-btn.active')?.classList.add('bg-white/10');
+
+/* ======================================================
+   LOADER
+====================================================== */
+window.addEventListener('load',()=>{
+  gsap.to("#loader-bar",{width:"100%",duration:1.1,ease:"power2.out"});
+  gsap.to("#loader",{opacity:0,duration:.6,delay:1.2,onComplete:()=>{
+    document.getElementById('loader').style.display='none';
+    AOS.init({duration:800,once:true,offset:60});
+    animateCounters();
+  }});
+});
+
+/* ======================================================
+   CURSOR
+====================================================== */
+const dot = document.getElementById('cursor-dot'), ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+function ringLoop(){rx+=(mx-rx)*0.15;ry+=(my-ry)*0.15;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(ringLoop);}
+ringLoop();
+document.querySelectorAll('a,button,.tilt-card,summary,input,textarea').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('hover'));
+});
+
+/* ======================================================
+   MAGNETIC BUTTONS
+====================================================== */
+function attachMagnetic(){
+  document.querySelectorAll('.magnetic').forEach(el=>{
+    el.onmousemove = e=>{
+      const r = el.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width/2, y = e.clientY - r.top - r.height/2;
+      gsap.to(el,{x:x*0.3,y:y*0.3,duration:.3,ease:"power2.out"});
+    };
+    el.onmouseleave = ()=> gsap.to(el,{x:0,y:0,duration:.4,ease:"elastic.out(1,0.4)"});
+  });
+}
+attachMagnetic();
+
+/* ======================================================
+   NAVBAR SCROLL STYLE
+====================================================== */
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  if(window.scrollY>40){nav.classList.add('bg-black/50','backdrop-blur-xl','border-white/10');}
+  else{nav.classList.remove('bg-black/50','backdrop-blur-xl','border-white/10');}
+});
+
+/* ======================================================
+   COUNTERS
+====================================================== */
+function animateCounters(){
+  document.querySelectorAll('.counter').forEach(el=>{
+    const target = +el.dataset.target;
+    gsap.to(el,{
+      innerText:target, duration:2, ease:"power1.out", snap:{innerText:1},
+      onUpdate(){el.innerText = Math.floor(el.innerText).toLocaleString();}
+    });
+  });
+}
+
+/* ======================================================
+   THREE.JS HERO PARTICLES
+====================================================== */
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 1000);
+  camera.position.z = 30;
+
+  const count = 900;
+  const geo = new THREE.BufferGeometry();
+  const positions = new Float32Array(count*3);
+  for(let i=0;i<count;i++){
+    positions[i*3]=(Math.random()-0.5)*80;
+    positions[i*3+1]=(Math.random()-0.5)*50;
+    positions[i*3+2]=(Math.random()-0.5)*60;
+  }
+  geo.setAttribute('position', new THREE.BufferAttribute(positions,3));
+  const mat = new THREE.PointsMaterial({color:0x00e5ff, size:0.28, transparent:true, opacity:0.75});
+  const points = new THREE.Points(geo,mat);
+  scene.add(points);
+
+  const mat2 = new THREE.PointsMaterial({color:0x9d4eff, size:0.22, transparent:true, opacity:0.6});
+  const points2 = new THREE.Points(geo.clone(),mat2);
+  points2.position.set(4,-2,-10);
+  scene.add(points2);
+
+  function resize(){
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  let mxr=0,myr=0;
+  window.addEventListener('mousemove',e=>{
+    mxr = (e.clientX/window.innerWidth - 0.5);
+    myr = (e.clientY/window.innerHeight - 0.5);
+  });
+
+  function loop(){
+    points.rotation.y += 0.0009;
+    points2.rotation.y -= 0.0006;
+    camera.position.x += (mxr*4 - camera.position.x)*0.02;
+    camera.position.y += (-myr*4 - camera.position.y)*0.02;
+    camera.lookAt(scene.position);
+    renderer.render(scene,camera);
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ======================================================
+   BEFORE/AFTER COMPARE SLIDER
+====================================================== */
+(function(){
+  const wrap = document.querySelector('.compare-wrap');
+  const after = document.getElementById('compare-after');
+  const handle = document.getElementById('compare-handle');
+  let dragging=false;
+  function setPos(x){
+    const r = wrap.getBoundingClientRect();
+    let pct = ((x - r.left)/r.width)*100;
+    pct = Math.max(0,Math.min(100,pct));
+    after.style.width = pct+'%';
+    handle.style.left = pct+'%';
+  }
+  handle.addEventListener('mousedown',()=>dragging=true);
+  window.addEventListener('mouseup',()=>dragging=false);
+  window.addEventListener('mousemove',e=>{if(dragging) setPos(e.clientX);});
+  handle.addEventListener('touchstart',()=>dragging=true);
+  window.addEventListener('touchend',()=>dragging=false);
+  window.addEventListener('touchmove',e=>{if(dragging) setPos(e.touches[0].clientX);});
+})();
+
+/* ======================================================
+   BMI / CALORIE CALCULATORS
+====================================================== */
+function calcBMI(){
+  const h = parseFloat(document.getElementById('bmi-height').value)/100;
+  const w = parseFloat(document.getElementById('bmi-weight').value);
+  if(!h||!w) return;
+  const bmi = (w/(h*h)).toFixed(1);
+  let cat = "Normal weight";
+  if(bmi<18.5) cat="Underweight"; else if(bmi>=25&&bmi<30) cat="Overweight"; else if(bmi>=30) cat="Obese";
+  document.getElementById('bmi-value').innerText = bmi;
+  document.getElementById('bmi-cat').innerText = cat;
+  document.getElementById('bmi-result').classList.remove('hidden');
+}
+function calcCalories(){
+  const age = parseFloat(document.getElementById('cal-age').value);
+  const gender = document.getElementById('cal-gender').value;
+  const h = parseFloat(document.getElementById('cal-height').value);
+  const w = parseFloat(document.getElementById('cal-weight').value);
+  const act = parseFloat(document.getElementById('cal-activity').value);
+  if(!age||!h||!w) return;
+  let bmr = gender==='male' ? (10*w + 6.25*h - 5*age + 5) : (10*w + 6.25*h - 5*age - 161);
+  const cals = Math.round(bmr*act);
+  document.getElementById('cal-value').innerText = cals.toLocaleString()+' kcal';
+  document.getElementById('cal-result').classList.remove('hidden');
+}
+
+/* ======================================================
+   CONTACT FORM (demo only — no backend connected)
+====================================================== */
+function handleContact(e){
+  e.preventDefault();
+  document.getElementById('contact-note').classList.remove('hidden');
+  e.target.reset();
+  return false;
+}
+
+/* ======================================================
+   CHAT WIDGET (rule-based demo)
+====================================================== */
+const chatToggle = document.getElementById('chat-toggle');
+const chatPanel = document.getElementById('chat-panel');
+const chatBody = document.getElementById('chat-body');
+let chatOpen = false;
+function addMsg(text, who){
+  const bubble = document.createElement('div');
+  bubble.className = who==='bot' ? 'glass rounded-xl rounded-tl-none p-3 max-w-[85%] text-white/80' : 'bg-cyan-400/10 border border-cyan-400/20 rounded-xl rounded-tr-none p-3 max-w-[85%] ml-auto text-white/90';
+  bubble.innerText = text;
+  chatBody.appendChild(bubble);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+chatToggle.addEventListener('click',()=>{
+  chatOpen = !chatOpen;
+  if(chatOpen){
+    chatPanel.classList.remove('opacity-0','pointer-events-none','translate-y-4');
+    if(!chatBody.children.length) addMsg("Hi! I'm the Impact Assistant. Ask me about membership, fees, timing, location, or offers.",'bot');
+  } else {
+    chatPanel.classList.add('opacity-0','pointer-events-none','translate-y-4');
+  }
+});
+function botReply(msg){
+  msg = msg.toLowerCase();
+  if(msg.includes('fee')||msg.includes('price')||msg.includes('cost')) return "Plans start at ₹999/month. Check the Membership section for Starter, Premium, Elite & VIP pricing.";
+  if(msg.includes('time')||msg.includes('hour')||msg.includes('open')) return "We're open 24 hours, all 7 days a week!";
+  if(msg.includes('location')||msg.includes('address')||msg.includes('where')) return "We're at No.12/69, Kamarajar High Road, above Bank of India, Old Perungalathur, Chennai – 600063.";
+  if(msg.includes('trainer')||msg.includes('personal')) return "Yes! Personal training is available — bundled free with Elite & VIP plans, or as an add-on.";
+  if(msg.includes('diet')||msg.includes('nutrition')) return "Nutrition guidance and a custom diet chart come with Premium plans and above.";
+  if(msg.includes('trial')||msg.includes('free')) return "Absolutely — book a Free Trial Week using the button in the hero section!";
+  if(msg.includes('offer')) return "Check our Offers section — student, couple, corporate & referral discounts available.";
+  return "Thanks for asking! For anything specific, call us or use the contact form below — our team will get back to you.";
+}
+function sendChat(){
+  const input = document.getElementById('chat-input');
+  if(!input.value.trim()) return;
+  addMsg(input.value,'user');
+  const val = input.value;
+  input.value='';
+  setTimeout(()=>addMsg(botReply(val),'bot'), 500);
+}
+document.getElementById('chat-input').addEventListener('keydown',e=>{if(e.key==='Enter') sendChat();});
+
+/* ======================================================
+   GSAP SCROLL REVEALS FOR SECTION TITLES
+====================================================== */
+gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('h2').forEach(h=>{
+  gsap.fromTo(h,{opacity:0,y:30},{opacity:1,y:0,duration:1,ease:"power2.out",
+    scrollTrigger:{trigger:h,start:"top 85%"}});
+});
+</script>
+</body>
+</html>
